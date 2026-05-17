@@ -29,4 +29,14 @@ const games = [
     statusLabel: "Spilbar",
     mount: mountPong,
   },
+  {
+    id: "freecell",
+    title: "FreeCell",
+    shortTitle: "FreeCell",
+    description: "Flyt alle kort hjem med fire frie felter og åbne kolonner.",
+    icon: "♣",
+    status: "ready",
+    statusLabel: "Spilbar",
+    mount: mountFreeCell,
+  },
 ];

@@ -1,6 +1,6 @@
 # Spillesiden
 
-En lille web-app til klassiske browser-spil. Snake, Tetris og Pong er spilbare, og strukturen er gjort klar til flere spil.
+En lille web-app til klassiske browser-spil. Snake, Tetris, Pong og FreeCell er spilbare, og strukturen er gjort klar til flere spil.
 
 ## Start lokalt
 
@@ -28,6 +28,7 @@ src/
     snake/
     tetris/
     pong/
+    freecell/
   lib/
   main.js
   registry.js
