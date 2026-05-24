@@ -41,13 +41,13 @@ function Header({ activeGame }: { activeGame: Game | null }) {
   return (
     <header className="topbar">
       <button className="brand" type="button" onClick={() => navigateToGame()}>
-        <span className="brand-mark">P</span>
+        <span className="brand-mark">GD</span>
         <span>
-          <strong>PixelPause</strong>
-          <small>Klassiske spil til korte pauser</small>
+          <strong>GameDeck</strong>
+          <small>Classic games, quick sessions</small>
         </span>
       </button>
-      <nav className="nav-list" aria-label="Spil">
+      <nav className="nav-list" aria-label="Games">
         {games.map((game) => (
           <button
             className={activeGame?.id === game.id ? "active" : ""}
@@ -74,21 +74,46 @@ function HomePage() {
   return (
     <>
       <section className="shelf-hero">
-        <div>
-          <p className="eyebrow">PixelPause Library</p>
-          <h1>Et lille spilbibliotek, klar til næste pause.</h1>
+        <div className="hero-copy">
+          <p className="eyebrow">GameDeck Library</p>
+          <h1>Pick a classic. Play a round. Keep the deck growing.</h1>
+          <p className="hero-subtitle">Classic games, quick sessions</p>
+          <div className="hero-stats" aria-label="Library status">
+            <span>
+              <strong>{games.length}</strong>
+              <small>Playable</small>
+            </span>
+            <span>
+              <strong>4</strong>
+              <small>Categories</small>
+            </span>
+            <span>
+              <strong>+</strong>
+              <small>More soon</small>
+            </span>
+          </div>
         </div>
         <div className="featured-game">
-          <span className="featured-label">Fortsæt med</span>
-          <strong>{featured.title}</strong>
-          <p>{featured.description}</p>
+          <div className="featured-topline">
+            <span className="featured-label">Continue playing</span>
+            <span className="featured-category">{featured.category}</span>
+          </div>
+          <GamePreview game={featured} />
+          <div>
+            <strong>{featured.title}</strong>
+            <p>{featured.description}</p>
+          </div>
           <button type="button" onClick={() => navigateToGame(featured.id)}>
-            Spil nu
+            Play now
           </button>
         </div>
       </section>
 
       <section className="library-toolbar" aria-label="Spilfiltre">
+        <div>
+          <h2>Game library</h2>
+          <span>{games.length} games in the deck</span>
+        </div>
         <div className="category-tabs">
           {categories.map((category) => (
             <button
@@ -101,7 +126,6 @@ function HomePage() {
             </button>
           ))}
         </div>
-        <span>{games.length} spil og plads til flere</span>
       </section>
 
       <section className="game-grid shelf-grid" aria-label="Spiloversigt">
@@ -109,12 +133,12 @@ function HomePage() {
           <GameCard game={game} key={game.id} />
         ))}
         <article className="game-card future-card">
-          <span className="game-icon">+</span>
+          <span className="game-icon future-icon">+</span>
           <span className="game-meta">
-            <strong>Næste spil</strong>
-            <small>Biblioteket er bygget til flere klassikere, kategorier og spilformer.</small>
+            <strong>Coming soon</strong>
+            <small>New cards can join the library without changing the whole deck.</small>
           </span>
-          <span className="game-status">Kommer senere</span>
+          <span className="game-status">Future slot</span>
         </article>
       </section>
     </>
@@ -124,13 +148,25 @@ function HomePage() {
 function GameCard({ game }: { game: Game }) {
   return (
     <button className="game-card" type="button" onClick={() => navigateToGame(game.id)}>
-      <span className="game-icon">{game.icon}</span>
+      <GamePreview game={game} />
       <span className="game-meta">
+        <span className="game-category">{game.category}</span>
         <strong>{game.title}</strong>
         <small>{game.description}</small>
       </span>
       <span className="game-status">{game.statusLabel}</span>
     </button>
+  );
+}
+
+function GamePreview({ game }: { game: Game }) {
+  return (
+    <span className={`game-preview preview-${game.id}`} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <span />
+    </span>
   );
 }
 

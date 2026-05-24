@@ -1,4 +1,4 @@
-# PixelPause
+# GameDeck
 
 En lille React/Vite-webapp til klassiske browser-spil. Snake, Tetris, Pong og FreeCell er spilbare, og strukturen er gjort klar til flere spil.
 

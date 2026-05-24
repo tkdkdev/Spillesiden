@@ -1,4 +1,4 @@
-name: Deploy PixelPause to GitHub Pages
+name: Deploy GameDeck to GitHub Pages
 
 on:
   push:
