@@ -7,7 +7,7 @@ const freecellSuitNames = {
 };
 const freecellRanks = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 
-function mountFreeCell(root) {
+export function mountFreeCell(root) {
   root.innerHTML = `
     <div class="freecell-layout">
       <div class="freecell-toolbar">

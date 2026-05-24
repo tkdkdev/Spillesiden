@@ -12,7 +12,7 @@ const directions = {
   d: { x: 1, y: 0 },
 };
 
-function mountSnake(root) {
+export function mountSnake(root) {
   root.innerHTML = `
     <div class="snake-layout">
       <div class="score-strip">
