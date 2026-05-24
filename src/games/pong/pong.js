@@ -5,7 +5,7 @@ const paddleHeight = 84;
 const ballSize = 12;
 const winningScore = 7;
 
-function mountPong(root) {
+export function mountPong(root) {
   root.innerHTML = `
     <div class="pong-layout">
       <div class="pong-panel">

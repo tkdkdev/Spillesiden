@@ -38,7 +38,7 @@ const tetrisShapes = {
   ],
 };
 
-function mountTetris(root) {
+export function mountTetris(root) {
   root.innerHTML = `
     <div class="tetris-layout">
       <div class="tetris-panel">

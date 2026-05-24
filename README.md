@@ -1,37 +1,35 @@
-# Spillesiden
+# PixelPause
 
-En lille web-app til klassiske browser-spil. Snake, Tetris og Pong er spilbare, og strukturen er gjort klar til flere spil.
+En lille React/Vite-webapp til klassiske browser-spil. Snake, Tetris, Pong og FreeCell er spilbare, og strukturen er gjort klar til flere spil.
 
 ## Start lokalt
 
-Du kan åbne `index.html` direkte i browseren.
-
-Hvis du hellere vil køre den via en lokal server, kan du bruge:
-
-Kør en simpel lokal server fra projektmappen:
+Installer afhængigheder:
 
 ```sh
-python3 -m http.server 4173
+npm install
 ```
 
-Åbn derefter:
+Start udviklingsserveren:
 
-```text
-http://localhost:4173
+```sh
+npm run dev
 ```
+
+Vite viser den lokale adresse i terminalen.
 
 ## Struktur
 
 ```text
 src/
+  main.tsx
+  registry.ts
   games/
     snake/
     tetris/
     pong/
-  lib/
-  main.js
-  registry.js
+    freecell/
   styles.css
 ```
 
-Nye spil tilføjes i `src/games/` og registreres i `src/registry.js`.
+Nye spil tilføjes i `src/games/` og registreres i `src/registry.ts`.
