@@ -84,8 +84,8 @@ function HomePage() {
               <small>Playable</small>
             </span>
             <span>
-              <strong>4</strong>
-              <small>Categories</small>
+              <strong>{categories.length}</strong>
+              <small>Filters</small>
             </span>
             <span>
               <strong>+</strong>

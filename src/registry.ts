@@ -1,3 +1,4 @@
+import { mountBreakout } from "./games/breakout/breakout.js";
 import { mountFreeCell } from "./games/freecell/freecell.js";
 import { mountPong } from "./games/pong/pong.js";
 import { mountSnake } from "./games/snake/snake.js";
@@ -48,6 +49,16 @@ export const games: Game[] = [
     category: "Arcade",
     statusLabel: "Spilbar",
     mount: mountPong,
+  },
+  {
+    id: "breakout",
+    title: "Breakout",
+    shortTitle: "Breakout",
+    description: "Smash brick grids, catch power-ups, and clear every level.",
+    icon: "▰",
+    category: "Arcade",
+    statusLabel: "Spilbar",
+    mount: mountBreakout,
   },
   {
     id: "freecell",
