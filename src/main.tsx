@@ -13,6 +13,7 @@ function getGameFromLocation() {
 }
 
 function navigateToGame(gameId?: string) {
+  window.dispatchEvent(new CustomEvent("gamedeck:before-navigation"));
   const nextUrl = gameId ? `?game=${gameId}` : window.location.pathname;
   window.history.pushState({}, "", nextUrl);
   window.dispatchEvent(new PopStateEvent("popstate"));
@@ -28,7 +29,7 @@ function App() {
   }, []);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${activeGame ? "playing" : ""}`}>
       <Header activeGame={activeGame} />
       <main className={`main-view ${activeGame ? `game-page game-${activeGame.id}` : "home-page"}`}>
         {activeGame ? <GamePage game={activeGame} /> : <HomePage />}
@@ -65,6 +66,16 @@ function Header({ activeGame }: { activeGame: Game | null }) {
 
 function HomePage() {
   const [filter, setFilter] = useState<CategoryFilter>("All");
+  const [, refreshProgress] = useState(0);
+  useEffect(() => {
+    const refresh = () => refreshProgress((version) => version + 1);
+    window.addEventListener("gamedeck:progress", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("gamedeck:progress", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
   const visibleGames = useMemo(
     () => games.filter((game) => filter === "All" || game.category === filter),
     [filter],
@@ -146,6 +157,8 @@ function HomePage() {
 }
 
 function GameCard({ game }: { game: Game }) {
+  const progressLabel = getProgressLabel(game);
+
   return (
     <button className="game-card" type="button" onClick={() => navigateToGame(game.id)}>
       <GamePreview game={game} />
@@ -154,9 +167,26 @@ function GameCard({ game }: { game: Game }) {
         <strong>{game.title}</strong>
         <small>{game.description}</small>
       </span>
-      <span className="game-status">{game.statusLabel}</span>
+      <span className="game-status">{progressLabel}</span>
     </button>
   );
+}
+
+function getProgressLabel(game: Game) {
+  if (game.id !== "breakout") return game.statusLabel;
+
+  try {
+    const progress = JSON.parse(localStorage.getItem("gamedeck.breakout.progress") ?? "{}");
+    const parsedScore = Number(progress.bestScore);
+    const parsedLevel = Number(progress.highestLevel);
+    const bestScore = Number.isFinite(parsedScore) ? Math.max(0, Math.floor(parsedScore)) : 0;
+    const highestLevel = Number.isFinite(parsedLevel)
+      ? Math.min(8, Math.max(1, Math.floor(parsedLevel)))
+      : 1;
+    return `Highscore ${bestScore} · Level ${highestLevel}`;
+  } catch {
+    return game.statusLabel;
+  }
 }
 
 function GamePreview({ game }: { game: Game }) {
@@ -204,7 +234,11 @@ function GameHost({ game }: { game: Game }) {
   return <section ref={rootRef} className="game-root" aria-label={game.title} />;
 }
 
-createRoot(document.querySelector("#app")!).render(
+const gameDeckWindow = window as Window & { __gameDeckRoot?: ReturnType<typeof createRoot> };
+const gameDeckRoot = gameDeckWindow.__gameDeckRoot ?? createRoot(document.querySelector("#app")!);
+gameDeckWindow.__gameDeckRoot = gameDeckRoot;
+
+gameDeckRoot.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,

@@ -898,6 +898,7 @@ canvas {
   display: grid;
   gap: 14px;
   justify-items: center;
+  align-content: center;
 }
 
 .breakout-score,
@@ -905,15 +906,96 @@ canvas {
   width: 100%;
 }
 
+.breakout-panel .game-status-label {
+  width: 100%;
+  color: var(--accent-strong);
+  font-weight: 800;
+  text-align: center;
+}
+
+.breakout-effects {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(22, 27, 34, 0.8);
+}
+
+.breakout-effects span:first-child {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.breakout-effects small {
+  color: var(--muted);
+}
+
+.breakout-effects strong {
+  overflow: hidden;
+  color: var(--accent-cool);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breakout-progress {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.breakout-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 180ms ease-out;
+}
+
+.breakout-panel #breakout-mute,
+.breakout-panel #breakout-music {
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  color: var(--text);
+}
+
+.breakout-panel .controls-row button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 .breakout-board-wrap {
   width: var(--breakout-board-width);
-  height: var(--breakout-board-height);
-  padding: 10px;
+  height: auto;
+  aspect-ratio: 760 / 480;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 8px;
   background:
     linear-gradient(135deg, rgba(53, 230, 168, 0.08), rgba(255, 209, 102, 0.05)),
     var(--panel);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.breakout-board-wrap canvas {
+  aspect-ratio: 760 / 480;
+  touch-action: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .breakout-pad {
+    display: none;
+  }
 }
 
 .breakout-pad {
@@ -921,6 +1003,7 @@ canvas {
   grid-template-columns: repeat(3, 60px);
   gap: 8px;
   justify-content: center;
+  touch-action: none;
 }
 
 .breakout-pad button {
@@ -1119,6 +1202,31 @@ canvas {
     align-items: stretch;
   }
 
+  .app-shell.playing {
+    width: min(100% - 16px, 1120px);
+    padding-top: 6px;
+  }
+
+  .app-shell.playing .topbar {
+    display: flex;
+    align-items: center;
+    padding: 0 0 8px;
+  }
+
+  .app-shell.playing .brand {
+    gap: 8px;
+  }
+
+  .app-shell.playing .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .app-shell.playing .brand small,
+  .app-shell.playing .nav-list {
+    display: none;
+  }
+
   .nav-list {
     justify-content: flex-start;
   }
@@ -1315,7 +1423,7 @@ canvas {
   }
 
   .breakout-layout {
-    --breakout-board-width: min(calc(100vw - 32px), 540px);
+    --breakout-board-width: min(calc(100vw - 16px), 540px);
     --breakout-board-height: calc(var(--breakout-board-width) / 1.58);
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -1331,8 +1439,59 @@ canvas {
   }
 
   .breakout-score,
-  .breakout-status-strip {
+  .breakout-status-strip,
+  .breakout-effects,
+  .main-view.game-breakout .game-status-label {
     width: min(100%, 360px);
+  }
+
+  .breakout-panel {
+    gap: 8px;
+  }
+
+  .breakout-panel .score-strip {
+    gap: 6px;
+  }
+
+  .breakout-panel .score-strip span {
+    padding: 7px 8px;
+  }
+
+  .breakout-panel .score-strip strong {
+    font-size: 1rem;
+  }
+
+  .breakout-panel .controls-row {
+    display: grid;
+    width: min(100%, 360px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .breakout-panel .controls-row button {
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 3px;
+    font-size: 0.7rem;
+  }
+
+  .breakout-effects {
+    gap: 5px;
+    padding: 7px 9px;
+  }
+
+  .main-view.game-breakout .game-status-label {
+    display: none;
+  }
+
+  .breakout-pad {
+    grid-template-columns: repeat(3, 54px);
+    gap: 6px;
+  }
+
+  .breakout-pad button {
+    min-width: 54px;
+    min-height: 38px;
   }
 
   .main-view.game-freecell {
@@ -1543,6 +1702,54 @@ canvas {
     padding-bottom: 16px;
   }
 
+  .main-view.game-breakout {
+    gap: 8px;
+  }
+
+  .main-view.game-breakout .game-header {
+    gap: 8px;
+  }
+
+  .main-view.game-breakout .game-header h1 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+  }
+
+  .main-view.game-breakout .game-header p:not(.eyebrow) {
+    display: none;
+  }
+
+  .breakout-layout {
+    --breakout-board-width: min(calc(100vw - 250px), calc((100vh - 82px) * 1.5833), 680px);
+    --breakout-board-height: calc(var(--breakout-board-width) / 1.5833);
+    grid-template-columns: minmax(190px, 220px) var(--breakout-board-width);
+    gap: 12px;
+  }
+
+  .breakout-panel {
+    gap: 7px;
+  }
+
+  .breakout-panel .score-strip {
+    gap: 5px;
+  }
+
+  .breakout-panel .score-strip span,
+  .breakout-effects,
+  .breakout-panel .game-status-label {
+    padding: 6px 7px;
+  }
+
+  .breakout-panel .score-strip strong {
+    font-size: 0.96rem;
+  }
+
+  .breakout-panel .controls-row button {
+    min-width: 64px;
+    min-height: 34px;
+    padding: 5px 7px;
+    font-size: 0.76rem;
+  }
+
   .main-view.game-snake {
     gap: 14px;
   }
@@ -1637,5 +1844,58 @@ canvas {
   .pong-layout {
     --pong-board-width: min(calc(100vw - 32px), 360px);
     --pong-board-height: calc(var(--pong-board-width) / 1.81);
+  }
+
+  .breakout-layout {
+    --breakout-board-width: min(calc(100vw - 16px), 540px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 761px) and (max-height: 500px) {
+  .app-shell.playing {
+    padding-top: 6px;
+  }
+
+  .app-shell.playing .topbar {
+    display: none;
+  }
+
+  .main-view.game-breakout .game-header {
+    align-items: center;
+  }
+
+  .main-view.game-breakout .game-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .main-view.game-breakout .eyebrow {
+    margin-bottom: 2px;
+    font-size: 0.68rem;
+  }
+
+  .main-view.game-breakout .back-link {
+    padding: 7px 10px;
+  }
+
+  .breakout-layout {
+    --breakout-board-width: min(calc(100vw - 250px), calc((100vh - 95px) * 1.5833), 680px);
+  }
+
+  .breakout-panel .game-status-label,
+  .breakout-panel #breakout-mute,
+  .breakout-panel #breakout-music,
+  .breakout-pad {
+    display: none;
+  }
+
+  .breakout-panel .controls-row {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 340px) and (max-height: 600px) {
+  .breakout-pad {
+    display: none;
   }
 }
