@@ -1,0 +1,124 @@
+.app-shell.starfall-shell { width: min(1180px, calc(100% - 32px)); padding: 12px 0; }
+.app-shell.starfall-shell .topbar, .game-starfall > .game-header { display: none; }
+.starfall-shell .main-view { display: block; }
+.sf-shell { color: #ebf2f0; font-variant-numeric: tabular-nums; }
+.sf-shell button, .sf-shell a { -webkit-tap-highlight-color: transparent; }
+.sf-header { display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 0 0 12px; }
+.sf-wordmark { font-size: 23px; font-weight: 900; line-height: 1; }
+.sf-wordmark > span { color: #75e8da; }
+.sf-wordmark small { display: block; margin-top: 6px; color: #81949c; font-size: 9px; font-weight: 600; }
+.sf-best { margin-left: auto; color: #81949c; font-size: 10px; text-align: right; }
+.sf-best strong { display: block; margin-top: 3px; color: #f5d780; font-size: 19px; }
+.sf-tool { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px; padding: 0; border: 1px solid #2b3b46; border-radius: 6px; background: #14212a; color: #dce8e9; cursor: pointer; }
+.sf-tool:hover:not(:disabled), .sf-home:hover { border-color: #75e8da; color: #75e8da; }
+.sf-tool:focus-visible, .sf-bomb:focus-visible, #sf-launch:focus-visible { outline: 2px solid #f5d780; outline-offset: 3px; }
+.sf-shell button:disabled { opacity: .35; cursor: default; }
+.sf-hud { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 20px; border-top: 1px solid #31434c; border-bottom: 1px solid #26343f; background: #111d26; }
+.sf-hud small, .sf-weapon small { display: block; color: #8b9fa9; font-size: 10px; font-weight: 600; }
+.sf-score { position: relative; min-width: 120px; }
+.sf-score strong { font-size: 24px; font-weight: 800; }
+.sf-score > span { margin-left: 10px; color: #f5d780; font-size: 13px; }
+.sf-sector { text-align: center; }
+.sf-sector strong { font-size: 22px; font-weight: 700; }
+.sf-sector strong span { color: #7f929e; font-size: 14px; }
+.sf-hull { display: flex; align-items: center; gap: 6px; min-width: 120px; justify-content: flex-end; }
+.sf-hull > svg { color: #ff897b; }
+.sf-hull > strong { font-size: 23px; }
+.sf-shields { display: flex; align-items: center; gap: 5px; margin-left: 12px; color: #9dbbff; }
+.sf-shields b { font-size: 15px; }
+.sf-stage { position: relative; height: min(720px, calc(100dvh - 232px)); min-height: 240px; overflow: hidden; background: #080f17; border-inline: 1px solid #26343f; }
+.sf-canvas { position: absolute; inset: 0; }
+.sf-canvas canvas { border-radius: 0; touch-action: none; outline: none; }
+.sf-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 20px; text-align: center; background: rgb(8 15 23 / 87%); }
+.sf-overlay[data-state="ready"] { background: rgb(8 15 23 / 32%); padding-top: 110px; }
+.sf-overlay[hidden], .sf-result[hidden], .sf-boss[hidden] { display: none; }
+.sf-kicker { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: #f5d780; }
+.sf-overlay h2 { font-size: 60px; margin: 0; line-height: 1.05; font-weight: 900; color: #edf4f1; text-shadow: 0 3px 28px #080f17; }
+.sf-overlay > p:not(.sf-kicker) { max-width: 370px; color: #b6c7ce; font-size: 14px; margin: 12px 0 24px; line-height: 1.5; }
+#sf-launch { display: inline-flex; gap: 12px; align-items: center; justify-content: center; border-radius: 4px; min-height: 48px; padding: 0 25px; background: #75e8da; color: #071a1c; font-weight: 800; cursor: pointer; box-shadow: 0 0 32px rgb(117 232 218 / 12%); }
+#sf-launch:hover { background: #b7fff4; }
+.sf-mission { display: flex; align-items: center; gap: 12px; margin-top: 26px; color: #94a7b1; font-size: 9px; }
+.sf-mission i { width: 2px; height: 2px; background: #75e8da; }
+.sf-overlay:not([data-state="ready"]) .sf-mission { display: none; }
+.sf-result { display: flex; gap: 26px; justify-content: center; margin: 0 0 24px; }
+.sf-result small { display: block; font-size: 9px; color: #93a6ad; margin-bottom: 4px; }
+.sf-result b { font-size: 22px; color: #f5d780; }
+.sf-boss { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: min(330px, 72%); pointer-events: none; }
+.sf-boss > div { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: #ffb4a2; font-weight: 800; margin-bottom: 4px; }
+.sf-boss small { font-size: 8px; color: #8798a6; }
+.sf-shell progress { display: block; height: 3px; width: 100%; border: 0; appearance: none; background: #293745; }
+.sf-shell progress::-webkit-progress-bar { background: #293745; }
+.sf-shell progress::-webkit-progress-value { background: #75e8da; }
+.sf-shell progress::-moz-progress-bar { background: #75e8da; }
+.sf-boss progress::-webkit-progress-value { background: #ff897b; }
+.sf-boss progress::-moz-progress-bar { background: #ff897b; }
+.sf-controls { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #111d26; border-top: 1px solid #31434c; border-bottom: 1px solid #26343f; }
+.sf-weapon { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 128px; color: #75e8da; }
+.sf-weapon strong { font-size: 12px; }
+.sf-weapon progress { flex-basis: 100%; height: 2px; }
+.sf-movement { display: flex; gap: 6px; margin-left: auto; touch-action: none; }
+.sf-bomb { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; min-width: 64px; padding: 0 12px; border-radius: 6px; background: #f5d780; color: #211c11; cursor: pointer; }
+.sf-bomb:hover:not(:disabled) { background: #ffeab0; }
+.sf-actions { display: flex; gap: 6px; margin-left: 12px; }
+#sf-music[aria-pressed="false"], #sf-sound[aria-pressed="false"] { color: #687d8b; background: transparent; }
+.sf-signal { display: flex; justify-content: space-between; margin-top: 8px; font-size: 9px; color: #778a96; }
+.sf-signal > span:first-child::before { content: ""; display: inline-block; width: 5px; height: 5px; background: #75e8da; margin-right: 7px; }
+.sf-loading { padding: 50px; text-align: center; color: #75e8da; }
+.preview-starfall { padding: 0; background: #090f16; }
+.preview-starfall img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+@media (max-width: 600px) {
+  .app-shell.starfall-shell { width: calc(100% - 16px); padding: 8px 0; }
+  .sf-header { min-height: 46px; padding-bottom: 8px; gap: 10px; }
+  .sf-wordmark { font-size: 21px; }
+  .sf-best strong { font-size: 16px; }
+  .sf-hud { padding: 8px 10px; gap: 6px; }
+  .sf-score, .sf-hull { min-width: 95px; }
+  .sf-score strong { font-size: 20px; }
+  .sf-score > span { margin-left: 5px; font-size: 11px; }
+  .sf-shields { margin-left: 4px; }
+  .sf-hud small { font-size: 8px; }
+  .sf-sector strong { font-size: 20px; }
+  .sf-stage { height: calc(100dvh - 258px); min-height: 210px; }
+  .sf-overlay { padding: 12px; }
+  .sf-overlay[data-state="ready"] { padding-top: 80px; }
+  .sf-overlay h2 { font-size: 39px; }
+  .sf-overlay > p:not(.sf-kicker) { font-size: 12px; max-width: 260px; margin: 10px 0 18px; }
+  .sf-mission { margin-top: 18px; font-size: 8px; gap: 10px; }
+  .sf-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; padding: 8px; gap: 6px; }
+  .sf-weapon { width: 77px; gap: 5px; }
+  .sf-weapon svg { display: none; }
+  .sf-weapon small { font-size: 8px; }
+  .sf-weapon strong { font-size: 10px; }
+  .sf-tool { flex-basis: 44px; width: 44px; height: 44px; }
+  .sf-actions { grid-column: 2 / 4; grid-row: 1; gap: 4px; margin-left: 0; }
+  .sf-movement { grid-column: 1 / 3; grid-row: 2; gap: 6px; margin-left: 0; }
+  .sf-bomb { grid-column: 3; grid-row: 2; min-width: 62px; min-height: 44px; padding: 0 8px; gap: 8px; }
+  .sf-bomb svg { width: 18px; }
+  .sf-result { gap: 16px; }
+  .sf-result b { font-size: 20px; }
+}
+@media (max-height: 480px) and (min-width: 601px) {
+  .app-shell.starfall-shell { width: calc(100% - 20px); padding: 5px 0; }
+  .sf-header { min-height: 38px; padding-bottom: 5px; }
+  .sf-wordmark { font-size: 19px; }
+  .sf-wordmark small, .sf-signal, .sf-mission { display: none; }
+  .sf-hud { padding: 4px 15px; }
+  .sf-stage { height: calc(100dvh - 168px); min-height: 180px; }
+  .sf-controls { padding: 6px 12px; }
+  .sf-overlay[data-state="ready"] { padding-top: 15px; }
+  .sf-overlay h2 { font-size: 34px; }
+  .sf-overlay > p:not(.sf-kicker) { margin: 6px 0 10px; font-size: 12px; }
+  .sf-kicker { margin-bottom: 5px; font-size: 9px; }
+  .sf-result { margin: 0 0 10px; }
+  #sf-launch { min-height: 38px; }
+}
+@media (max-height: 650px) and (max-width: 600px) {
+  .sf-mission { display: none; }
+  .sf-overlay h2 { font-size: 34px; }
+  .sf-kicker { font-size: 9px; margin-bottom: 6px; }
+  .sf-overlay > p:not(.sf-kicker) { font-size: 11px; margin: 6px 0 12px; }
+  .sf-result { margin-bottom: 12px; }
+  .sf-overlay[data-state="won"] #sf-subtitle, .sf-overlay[data-state="lost"] #sf-subtitle { display: none; }
+  .sf-overlay[data-state="won"] h2, .sf-overlay[data-state="lost"] h2 { margin-bottom: 14px; }
+  #sf-launch { min-height: 42px; }
+}

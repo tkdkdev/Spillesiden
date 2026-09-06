@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { games, type Game, type GameCategory } from "./registry";
 import "./styles.css";
+import { previewSvg } from "./games/starfall/starfall-art.js";
 
 type CategoryFilter = "All" | GameCategory;
 
@@ -29,7 +30,7 @@ function App() {
   }, []);
 
   return (
-    <div className={`app-shell ${activeGame ? "playing" : ""}`}>
+    <div className={`app-shell ${activeGame ? "playing" : ""} ${activeGame?.id === "starfall" ? "starfall-shell" : ""}`}>
       <Header activeGame={activeGame} />
       <main className={`main-view ${activeGame ? `game-page game-${activeGame.id}` : "home-page"}`}>
         {activeGame ? <GamePage game={activeGame} /> : <HomePage />}
@@ -190,6 +191,9 @@ function getProgressLabel(game: Game) {
 }
 
 function GamePreview({ game }: { game: Game }) {
+  if (game.id === "starfall") {
+    return <span className="game-preview preview-starfall" aria-hidden="true"><img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(previewSvg)}`} alt="" /></span>;
+  }
   return (
     <span className={`game-preview preview-${game.id}`} aria-hidden="true">
       <span />

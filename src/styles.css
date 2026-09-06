@@ -428,6 +428,9 @@ h1 {
   min-height: 112px;
 }
 
+.preview-starfall { background: #090f16; }
+.preview-starfall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
 .game-preview span {
   position: absolute;
   display: block;

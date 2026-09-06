@@ -3,6 +3,7 @@ import { mountFreeCell } from "./games/freecell/freecell.js";
 import { mountPong } from "./games/pong/pong.js";
 import { mountSnake } from "./games/snake/snake.js";
 import { mountTetris } from "./games/tetris/tetris.js";
+import { mountStarfall } from "./games/starfall/starfall-entry.js";
 
 export type GameCategory = "Arcade" | "Cards" | "Puzzle";
 
@@ -19,6 +20,16 @@ export type Game = {
 };
 
 export const games: Game[] = [
+  {
+    id: "starfall",
+    title: "Starfall",
+    shortTitle: "Starfall",
+    description: "Fly through enemy fleets, upgrade your ship, and face three bosses.",
+    icon: "✦",
+    category: "Arcade",
+    statusLabel: "Nyt spil",
+    mount: mountStarfall,
+  },
   {
     id: "snake",
     title: "Snake",
